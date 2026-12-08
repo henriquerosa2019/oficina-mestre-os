@@ -1,5 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useOS } from "@/components/os-context";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,6 +22,7 @@ const QUEIXAS = ["Revisão", "Troca de óleo", "Freio", "Barulho", "Suspensão",
 const COMBUSTIVEL = ["Reserva", "1/4", "1/2", "3/4", "Cheio"];
 
 function NovaOS() {
+  const { startEntry, clear } = useOS();
   const [placa, setPlaca] = useState("");
   const [veiculo, setVeiculo] = useState("");
   const [cliente, setCliente] = useState("");
@@ -33,7 +37,7 @@ function NovaOS() {
   const pronto = placaOk && cliente.trim() && (queixas.length > 0 || obs.trim());
 
   const toggle = (q: string) => setQueixas((a) => (a.includes(q) ? a.filter((x) => x !== q) : [...a, q]));
-  const reset = () => { setPlaca(""); setVeiculo(""); setCliente(""); setTelefone(""); setQueixas([]); setObs(""); setKm(""); setComb("1/2"); setSalva(null); };
+  const reset = () => { clear(); setPlaca(""); setVeiculo(""); setCliente(""); setTelefone(""); setQueixas([]); setObs(""); setKm(""); setComb("1/2"); setSalva(null); };
 
   if (salva) {
     return (
@@ -45,7 +49,8 @@ function NovaOS() {
             <h1 className="font-display text-4xl font-bold">{salva}</h1>
             <p className="mt-2 plate inline-block">{placa}</p>
           </div>
-          <button onClick={reset} className="btn-primary w-full">+ Nova entrada</button>
+          <Button asChild className="h-14 w-full whitespace-normal font-display text-xl font-bold"><Link to="/orcamento">Diagnóstico e orçamento <ArrowRight /></Link></Button>
+          <Button onClick={reset} variant="ghost" className="w-full">+ Nova entrada</Button>
         </div>
       </main>
     );
@@ -58,7 +63,7 @@ function NovaOS() {
         <h1 className="font-display text-2xl font-bold text-surface-foreground">Nova OS</h1>
       </header>
 
-      <form className="mx-auto max-w-xl px-5 py-6 space-y-8" onSubmit={(e) => { e.preventDefault(); if (pronto) setSalva(`OS-${Math.floor(1000 + Math.random() * 9000)}`); }}>
+      <form className="mx-auto max-w-xl px-5 py-6 space-y-8" onSubmit={(e) => { e.preventDefault(); if (pronto) { const number = `OS-${Math.floor(1000 + Math.random() * 9000)}`; startEntry({ number, plate: placa, vehicle: veiculo, client: cliente, phone: telefone, complaints: queixas, notes: obs, km, fuel: comb }); setSalva(number); } }}>
         <Step n={1} title="Placa">
           <input
             autoFocus value={placa} maxLength={8} placeholder="ABC1D23"
@@ -76,7 +81,7 @@ function NovaOS() {
         <Step n={3} title="O que o cliente relatou?">
           <div className="flex flex-wrap gap-2">
             {QUEIXAS.map((q) => (
-              <button type="button" key={q} onClick={() => toggle(q)} className={queixas.includes(q) ? "chip chip-on" : "chip"}>{q}</button>
+              <Button type="button" key={q} onClick={() => toggle(q)} aria-pressed={queixas.includes(q)} variant="outline" className={queixas.includes(q) ? "chip chip-on h-auto" : "chip h-auto"}>{q}</Button>
             ))}
           </div>
           <textarea value={obs} onChange={(e) => setObs(e.target.value)} rows={3} placeholder="Detalhes (opcional)" className="field mt-3" />
@@ -87,16 +92,16 @@ function NovaOS() {
           <p className="text-sm text-muted-foreground mt-4 mb-2">Combustível</p>
           <div className="grid grid-cols-5 gap-1">
             {COMBUSTIVEL.map((c) => (
-              <button type="button" key={c} onClick={() => setComb(c)} className={comb === c ? "seg seg-on" : "seg"}>{c}</button>
+              <Button type="button" key={c} onClick={() => setComb(c)} aria-pressed={comb === c} variant="outline" className={comb === c ? "seg seg-on h-auto px-0" : "seg h-auto px-0"}>{c}</Button>
             ))}
           </div>
         </Step>
 
         <div className="fixed inset-x-0 bottom-0 bg-background/95 backdrop-blur border-t border-border p-4">
           <div className="mx-auto max-w-xl">
-            <button type="submit" disabled={!pronto} className="btn-primary w-full">
+            <Button type="submit" disabled={!pronto} className="h-14 w-full font-display text-xl font-bold uppercase">
               {pronto ? "Dar entrada no pátio" : !placaOk ? "Informe a placa" : !cliente.trim() ? "Informe o cliente" : "Marque o problema"}
-            </button>
+            </Button>
           </div>
         </div>
       </form>

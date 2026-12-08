@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## OS workflow
+- Keep the current OS and budget in a root React context for this presentation-only prototype; no persistence or automatic customer approval is implied.
+- Keep budget amounts in integer cents and calculate quantities through shared browser-safe helpers so the editor and customer summary agree.
