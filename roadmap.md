@@ -1,7 +1,8 @@
-# Segunda tela da OS
-- [x] Levar os dados da entrada para diagnóstico e orçamento.
-- [x] Editar diagnóstico, peças, quantidades, valores e mão de obra com total automático.
-- [x] Conferir orçamento, preparar compartilhamento pelo WhatsApp e registrar apresentação/aprovação na sessão.
-- [x] Testar cálculos e fluxo em computador e celular.
+# Pagamento da OS
+- [ ] Abrir pagamento a partir da OS aprovada, mantendo os valores do orçamento.
+- [ ] Oferecer PIX, dinheiro, débito e crédito e confirmar recebimento manualmente.
+- [ ] Emitir comprovante com serviços, peças, valor, forma de pagamento e garantia informada pela oficina.
+- [ ] Usar garantia padrão de 90 dias, com condições preenchidas pela oficina.
+- [ ] Conferir fluxo, bloqueios e comprovante no celular e computador.
 
-Escopo: demonstração de telas, sem armazenamento permanente; o envio no WhatsApp é concluído pelo mecânico.
+Escopo: demonstração de telas, sem cobrança automática e sem armazenamento permanente.
